@@ -1,0 +1,3 @@
+file,creator_or_source,review_date,rights,sha256,provenance
+pilot.csv,Matt Warren using ICEYE Open Data and OpenStreetMap contributors,2026-12-22,CC BY 4.0 for ICEYE and derived summary. Underlying OSM database remains ODbL.,c131e5dd4244ee9e6de20e1e4cb2c0d81f2453cdbd5a284bb40e1f85715e3438,Binary outcomes with aliased sites. See research/starting-point.md.
+sensitivity.csv,Matt Warren using ICEYE Open Data and OpenStreetMap contributors,2026-12-22,CC BY 4.0 for ICEYE and derived summary. Underlying OSM database remains ODbL.,e048225dd4827940f0e94f8cde0f762e0f880074dceb23a38c58beb51adff3b7,Binary outcomes with aliased sites. See research/starting-point.md.

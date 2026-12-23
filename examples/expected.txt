@@ -1,0 +1,8 @@
+Mapped: 1/6
+Nearby: 2/18
+cave-A | -5 m | near3
+cave-A | 0 m | mapped
+cave-A | 5 m | near1
+cave-B | -5 m | none
+cave-B | 0 m | near1
+cave-B | 5 m | near1

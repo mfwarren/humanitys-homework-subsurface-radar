@@ -1,0 +1,37 @@
+<svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300">
+ <rect width="100%" height="100%" rx="20" fill="#0b111c"/>
+ <g transform="translate(0 0)">
+ <g transform="translate(775 0) scale(0.96)"><defs>
+  <radialGradient id="hh-aurora"><stop stop-color="#265f93" stop-opacity=".55"/><stop offset="1" stop-color="#131f3b" stop-opacity="0"/></radialGradient>
+  <linearGradient id="hh-cover" x1="0" y1="0" x2=".84" y2="1"><stop stop-color="#193b5e"/><stop offset="1" stop-color="#11162e"/></linearGradient>
+  <linearGradient id="hh-orbit"><stop stop-color="#f2a5ff"/><stop offset="1" stop-color="#83ebff"/></linearGradient>
+  <linearGradient id="hh-paper" x1=".8" y1="0" x2=".3" y2="1"><stop stop-color="#c5f6ff"/><stop offset="1" stop-color="#76c1e6"/></linearGradient>
+  <pattern id="hh-grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" stroke="#73d6ff" stroke-opacity=".12"/></pattern>
+ </defs>
+ <ellipse cx="231" cy="158" rx="214" ry="150" fill="url(#hh-aurora)"/>
+ <path d="M36 52H404V276H36Z" fill="url(#hh-grid)"/>
+ <g stroke="#609cb4" stroke-width="1.25" stroke-linecap="round"><path d="M35 56h10m-5-5v10m353 180h10m-5-5v10M56 223h10m-5-5v10M267 27h10m-5-5v10"/></g>
+ <ellipse cx="222" cy="154" rx="191" ry="83" transform="rotate(-24 222 154)" stroke="#668baf" stroke-dasharray="3 7"/>
+ <circle cx="146" cy="98" r="42" fill="url(#hh-cover)" stroke="#99e9ff" stroke-width="2"/>
+ <g stroke="#6bcbf8" stroke-width="1.3"><ellipse cx="146" cy="98" rx="20" ry="42" transform="rotate(22 146 98)"/><path d="M107 83l78 30m-61-51q21 21 64 26m-84 18q40 9 61 29m-35 2 32-78"/></g>
+ <path d="M177 70C255 21 224 79 147 102S37 128 105 91" stroke="url(#hh-orbit)" stroke-width="3"/>
+ <path d="M81 195l123 75q17 16 32 7l126-62-130-39Z" fill="#0a1021" stroke="#7ae8fb" stroke-width="2.5"/>
+ <path d="M87 188v12l123 68q13 12 26 3l119-59v-13" fill="#295785" stroke="#84d4fd" stroke-width="2"/>
+ <path d="M88 188q53-17 122 56l13 24q-21-23-58-35Z" fill="#d9f7ff" stroke="#94ecff" stroke-width="1.5"/>
+ <path d="M220 251q20-63 128-62l9 12-124 61-12 7Z" fill="#edeaff" stroke="#c7cafa" stroke-width="2"/>
+ <path d="M88 187q55 0 133 72l25-46q-40-55-137-63Z" fill="url(#hh-paper)" stroke="#d6fbff" stroke-width="2"/>
+ <path d="M221 259q20-47 134-61l-27-47q-68 3-82 62Z" fill="#a1acff" stroke="#e7d9ff" stroke-width="2"/>
+ <g stroke="#386794" stroke-width="2" stroke-linecap="round"><path d="M125 164q52 7 97 47m-102-40q51 10 98 48m-105-41q48 9 87 34M256 210q22-36 66-45m-64 53q23-33 68-45m-50 37q19-19 54-29"/></g>
+ <path d="M220 267q-1-59 51-109m-64 50c-76-94 26-84 40-71 28 28-25 47-26 8 0-26 41-50 74-56" stroke="#f9adf1" stroke-width="2.8" stroke-dasharray="5 6" stroke-linecap="round"/>
+ <path d="M264 71l106-37-54 86-9-29-37-12Z" fill="#b6ecff" stroke="#0a1931" stroke-width="2"/>
+ <path d="M307 91l63-57-49 67-5 19Z" fill="#5ea7ec"/><path d="M270 79l100-45-63 57Z" fill="#f1fcff"/><path d="M316 120l7-20 21 1Z" fill="#ef8bd3"/><path d="M370 34l-47 66 42 3Z" fill="#91e9ff" stroke="#c6f5ff"/>
+ <g fill="#fff0b7"><path d="M228 39l3 11 10 3-10 3-3 11-3-11-10-3 10-3Zm122 86 3 11 10 3-10 3-3 11-3-11-10-3 10-3Z"/><circle cx="80" cy="144" r="3"/><circle cx="289" cy="126" r="2.5"/><circle cx="151" cy="254" r="2.5"/></g>
+ <g fill="#93eaff"><circle cx="78" cy="76" r="3"/><circle cx="191" cy="38" r="2.5"/><circle cx="384" cy="168" r="3"/><circle cx="301" cy="264" r="3"/></g>
+</g>
+ <g font-family="Arial,Helvetica,sans-serif" transform="translate(45 0)">
+ <text y="57" font-weight="bold" font-size="19" fill="#ffc18c" letter-spacing="3">HUMANITY’S HOMEWORK    /    HH-05</text>
+ <g font-weight="bold" font-size="57" letter-spacing="-2">
+ <text y="139" fill="#f6fbff">Can a satellite</text>
+ <text y="204" fill="#ffc18c">find a cave?</text></g>
+ <text y="264" font-size="23" fill="#c3d4ea">Open book. No answer key.</text></g>
+ </g></svg>

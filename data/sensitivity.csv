@@ -1,0 +1,7 @@
+date_id,height_change_m,mapped,near1,near2,near3
+cave-A,-5,0,0,0,1
+cave-A,0,1,0,0,0
+cave-A,5,0,1,0,0
+cave-B,-5,0,0,0,0
+cave-B,0,0,1,0,0
+cave-B,5,0,1,0,0
