@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite this repository when referring to the project. Credit specific contributions separately using their authors and exact commits."
+title: "Humanity’s Homework · HH-05 · Map the world beneath our feet"
+authors:
+  - family-names: Warren
+    given-names: Matt
+    website: https://www.mattwarren.co/matt-warren-bio/
+repository-code: https://github.com/mfwarren/humanitys-homework-subsurface-radar
+url: https://www.mattwarren.co/humanitys-homework/
+abstract: "Can we build a high-definition algorithm that uses synthetic aperture radar to locate buried artifacts and prove that it works?"
+keywords:
+  - open research
+  - human-AI collaboration
+  - Earth observation
