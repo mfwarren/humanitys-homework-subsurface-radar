@@ -83,6 +83,18 @@ def pilot():
             p5=[flags(v) for v in f["P5"]],
             permuted=[flags(v) for v in f["permuted"]],
             verification=result,
+            verification_scores=[{k: windows.rank(v) for k, v in row.items()} for row in checks],
+            # Fixed 17-station masks on the two lines with drilled chalk contacts.
+            shallow=[
+                dict(
+                    contact=contact,
+                    **{
+                        key: windows.rank(windows.mask_scores(f["verify_" + key][i], p10.Z, contact))
+                        for key in ("raw", "P10")
+                    },
+                )
+                for i, contact in [(5, 4.85), (6, 4.90)]
+            ],
         )
 
 

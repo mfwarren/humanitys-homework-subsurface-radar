@@ -162,3 +162,11 @@ class ReplayTests(unittest.TestCase):
         r = self.report["registration"]
         self.assertEqual(r["peaks"], dict(P10=[135, 13.25], full=[136, 29.75], gain=[136, 30.25]))
         self.assertEqual(r["nominal"]["All"]["rank"], 37)
+
+    def test_two_shallow_contacts(self):
+        shallow = self.report["pilot"]["shallow"]
+        self.assertEqual(len(shallow), 2)
+        for row in shallow:
+            self.assertEqual(row["P10"]["scores"][2], 0)
+            self.assertFalse(row["P10"]["strict_win"])
+            self.assertGreater(row["raw"]["scores"][4], row["raw"]["scores"][2])
