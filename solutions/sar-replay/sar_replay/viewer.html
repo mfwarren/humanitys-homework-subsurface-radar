@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>HH-05 • Radar and reference cells</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0 auto;
+        max-width: 1120px;
+        background: #09111c;
+        color: #eef5fa;
+        padding: 3vw;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+      }
+      header {
+        color: #7be8df;
+        font-weight: 650;
+        letter-spacing: 0.13em;
+        font-size: 12px;
+      }
+      h1 {
+        font-size: clamp(30px, 4vw, 46px);
+        letter-spacing: -0.04em;
+        line-height: 1.1;
+        margin: 12px 0 22px;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 320px;
+        border: 1px solid #344658;
+        border-radius: 16px;
+        overflow: hidden;
+      }
+      section {
+        position: relative;
+        min-height: 520px;
+        background: radial-gradient(#163750, #091521);
+        touch-action: none;
+        cursor: grab;
+      }
+      canvas {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+      aside {
+        padding: 22px;
+        background: #131e2b;
+        display: grid;
+        gap: 12px;
+      }
+      select,
+      input[type='range'] {
+        display: block;
+        width: 100%;
+        margin-top: 5px;
+        accent-color: #80f3de;
+      }
+      select,
+      button {
+        padding: 9px;
+        border-radius: 6px;
+        background: #243647;
+        border: 1px solid #486070;
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+      }
+      label,
+      output {
+        font-size: 14px;
+      }
+      b {
+        color: #ffca80;
+      }
+      strong {
+        color: #84f7ec;
+      }
+      output {
+        display: block;
+        padding: 12px;
+        background: #081724;
+        border-radius: 8px;
+        min-height: 68px;
+      }
+      div {
+        display: flex;
+        gap: 10px;
+      }
+      button {
+        flex: auto;
+      }
+      p {
+        max-width: 82ch;
+        color: #bfcedd;
+      }
+      small {
+        font-size: 13px;
+        color: #afc2d6;
+      }
+      a {
+        color: #80f3de;
+      }
+      @media (max-width: 780px) {
+        main {
+          grid-template-columns: 1fr;
+        }
+        section {
+          min-height: 390px;
+        }
+        aside {
+          padding: 15px;
+          gap: 9px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>HH-05 &nbsp; / &nbsp; DERIVED MEASUREMENTS</header>
+    <h1>Where do the scores overlap?</h1>
+    <main>
+      <section tabindex="0" aria-label="Drag or use arrow keys to rotate the grid">
+        <canvas></canvas><canvas></canvas><canvas></canvas>
+      </section>
+      <aside>
+        <label
+          >Field<select id="site">
+            <option value="p10">Shaft · P10</option>
+            <option value="shaft">Shaft · full fit</option>
+            <option value="cave">Cave · full fit</option>
+            <option value="tunnel">Tunnel · full fit</option>
+          </select></label
+        >
+        <label id="when">Observation<select id="day"></select></label>
+        <label
+          >Scores<select id="mode">
+            <option value="high">Highest</option>
+            <option value="low">Lowest</option>
+          </select></label
+        >
+        <label
+          >Show <span id="fraction"></span><input type="range" id="amount" min="1" max="50" value="10"
+        /></label>
+        <label><input type="checkbox" id="model" checked /> <b>Approximate reference cells</b></label>
+        <label><input type="checkbox" id="radar" checked /> <strong>Radar scores</strong></label>
+        <output aria-live="polite"></output>
+        <div>
+          <button id="reset">Reset</button><button id="top">Top</button
+          ><button id="minus" aria-label="Zoom out">−</button
+          ><button id="plus" aria-label="Zoom in">+</button>
+        </div>
+        <small>Drag or use the arrow keys to rotate. The vertical coordinate is uncalibrated.</small>
+      </aside>
+    </main>
+    <p id="explain"></p>
+    <p>
+      Gold marks the cell centres used for scoring. The reference is drawn over the radar for visibility.
+      A projected overlap can disappear when you rotate the grid. Neither score measures density.
+    </p>
+    <small
+      >Matt Warren · HH-05 · Derived from
+      <a href="https://www.iceye.com/open-data-program">ICEYE Open Data</a> under
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Route references ©
+      <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. P10 follows
+      <a
+        href="https://github.com/pietro3d/giza-sar-open-check/tree/c65f934a10ac0788edc089f82c8e1d5cbc915248"
+        >Pietro Canini</a
+      >. See the HH-05 data notes for model assumptions.</small
+    >
+    <script>
+      /*render*/
+      const data = REPLAY_PAYLOAD;
+      const $ = (s) => document.querySelector(s),
+        stage = $('section'),
+        controls = $('aside');
+      const [back, radar, model] = stage.querySelectorAll('canvas');
+      const drawRadar = rasterizer(radar),
+        drawModel = rasterizer(model);
+      const cam = { az: 0.74, el: 0.42, zoom: 1, dx: 0, dy: 0 };
+      let blocks = [],
+        reference = [],
+        current,
+        frame = 0;
+      const site = $('#site'),
+        day = $('#day'),
+        mode = $('#mode'),
+        amount = $('#amount');
+      function update() {
+        current = data[site.value];
+        const legacy = site.value === 'p10';
+        const [rows, cols, nz] = current.shape,
+          [sx, sy] = current.steps;
+        const bytes = Uint8Array.from(atob(current.frames[day.selectedIndex]), (s) => s.charCodeAt(0));
+        const values = new DataView(bytes.buffer);
+        const mask = new Set(current.indices);
+        const point = (i, t) => ({
+          x: ((Math.floor(i / nz) % cols) - (cols - 1) / 2) * sx,
+          y: ((rows - 1) / 2 - Math.floor(i / nz / cols)) * sy,
+          z: 1.25 + (i % nz) * 0.5,
+          t,
+          i,
+        });
+        const byPlane = Array.from({ length: legacy ? 1 : nz }, () => []);
+        for (let i = 0; i < rows * cols * nz; i++) {
+          const score = values.getFloat32(4 * i, true);
+          if (!legacy || score > 0) byPlane[legacy ? 0 : i % nz].push({ i, score });
+        }
+        blocks = [];
+        reference = current.indices.map((i) => point(i, 0.85));
+        let outside = 0,
+          inside = 0;
+        for (const plane of byPlane) {
+          plane.sort((a, b) => (mode.value === 'high' ? b.score - a.score : a.score - b.score));
+          let count = Math.ceil((plane.length * Number(amount.value)) / 100);
+          while (count < plane.length && plane[count].score === plane[count - 1].score) count++;
+          let hits = 0;
+          for (let j = 0; j < count; j++) {
+            const i = plane[j].i;
+            if (mask.has(i)) hits++;
+            blocks.push(point(i, 1 - (0.7 * j) / count));
+          }
+          inside += hits;
+          if (!legacy) {
+            const n = plane.reduce((k, p) => k + Number(mask.has(p.i)), 0);
+            outside += ((count - hits) * n) / (plane.length - n);
+          }
+        }
+        $('#fraction').textContent = amount.value + '%' + (legacy ? ' of positive scores' : ' per plane');
+        const percent = (v) => ((100 * v) / mask.size).toFixed(1) + '%';
+        $('output').textContent = legacy
+          ? inside + ' of ' + blocks.length + ' selected cells inside the mask'
+          : inside +
+            ' of ' +
+            mask.size +
+            ' reference cells selected. Inside ' +
+            percent(inside) +
+            ', matched outside ' +
+            percent(outside) +
+            '.';
+        $('#explain').textContent = legacy
+          ? 'P10 suppresses short runs. Rejected cells cannot be interpreted as weak signals. Use the full fits to test both tails.'
+          : 'High and low use the same unfiltered wave fit. The comparison gives outside cells the same mix of model levels as the reference. Combined fits average within each day first.';
+        schedule();
+      }
+      function changeSite() {
+        mode.disabled = site.value === 'p10';
+        if (mode.disabled) mode.value = 'high';
+        day.replaceChildren();
+        const count = data[site.value].frames.length;
+        for (let i = 0; i < count; i++) day.add(new Option(i ? 'Day ' + i : 'All dates'));
+        $('#when').hidden = count === 1;
+        update();
+      }
+      function paint() {
+        frame = 0;
+        const w = stage.clientWidth,
+          h = stage.clientHeight,
+          r = Math.max(current.shape[0] * current.steps[1], current.shape[1] * current.steps[0]) / 2;
+        const C = {
+          ...screenCamera(w, h, r, cam, 1),
+          step: current.steps[0],
+          stepY: current.steps[1],
+          dz: 0.5,
+        };
+        const ratio = Math.min(2, devicePixelRatio || 1);
+        for (const c of [back, radar, model]) {
+          if (c.width !== Math.round(w * ratio)) c.width = Math.round(w * ratio);
+          if (c.height !== Math.round(h * ratio)) c.height = Math.round(h * ratio);
+        }
+        const ctx = back.getContext('2d');
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+        for (let i = -5; i <= 5; i++) {
+          const t = (r * i) / 5;
+          drawLine(ctx, C.p(t, -r, 50), C.p(t, r, 50), '#7696af50');
+          drawLine(ctx, C.p(-r, t, 50), C.p(r, t, 50), '#7696af50');
+        }
+        for (const x of [-r, r])
+          for (const y of [-r, r]) drawLine(ctx, C.p(x, y, 0), C.p(x, y, 50), '#8cb4cd55', 1, [3, 4]);
+        const depth = (q) => q.x * C.toward[0] + q.y * C.toward[1] + q.z * C.toward[2];
+        const sort = (arr) => arr.sort((a, b) => depth(a) - depth(b));
+        const colors =
+          mode.value === 'low'
+            ? [
+                [66, 38, 94],
+                [120, 85, 168],
+                [176, 134, 222],
+                [218, 184, 255],
+                [244, 222, 255],
+              ]
+            : [
+                [19, 81, 127],
+                [15, 139, 176],
+                [28, 194, 198],
+                [88, 235, 221],
+                [204, 255, 247],
+              ];
+        stops.splice(0, 5, ...colors);
+        $('strong').style.color = 'rgb(' + colors[3].join(',') + ')';
+        drawRadar(C, $('#radar').checked ? sort(blocks) : [], 0.38);
+        stops.splice(0, 5, ...Array(5).fill([255, 184, 87]));
+        drawModel(C, $('#model').checked ? sort(reference) : [], 0.49);
+      }
+      function schedule() {
+        if (!frame) frame = requestAnimationFrame(paint);
+      }
+      function rotate(x, y) {
+        cam.az += x;
+        cam.el = clamp(cam.el + y, -1.5, Math.PI / 2);
+        schedule();
+      }
+      stage.onpointerdown = (e) => stage.setPointerCapture(e.pointerId);
+      stage.onpointermove = (e) => {
+        if (stage.hasPointerCapture(e.pointerId)) rotate(e.movementX * 0.01, e.movementY * 0.01);
+      };
+      stage.onkeydown = (e) => {
+        const v = {
+          ArrowLeft: [-0.15, 0],
+          ArrowRight: [0.15, 0],
+          ArrowUp: [0, 0.15],
+          ArrowDown: [0, -0.15],
+        }[e.key];
+        if (v) {
+          e.preventDefault();
+          rotate(...v);
+        }
+      };
+      $('#top').onclick = () => {
+        cam.az = 0;
+        cam.el = Math.PI / 2;
+        schedule();
+      };
+      $('#reset').onclick = () => {
+        Object.assign(cam, { az: 0.74, el: 0.42, zoom: 1 });
+        schedule();
+      };
+      $('#plus').onclick = () => {
+        cam.zoom = Math.min(5, cam.zoom * 1.25);
+        schedule();
+      };
+      $('#minus').onclick = () => {
+        cam.zoom = Math.max(0.5, cam.zoom / 1.25);
+        schedule();
+      };
+      controls.oninput = (e) => (e.target === site ? changeSite() : update());
+      new ResizeObserver(schedule).observe(stage);
+      changeSite();
+    </script>
+  </body>
+</html>
