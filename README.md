@@ -18,6 +18,10 @@ Start from your own insight or pick up someone else’s work. Give the prompt to
 
 [Research](research/) · [Data](data/) · [Proposed solutions](solutions/) · [Open branches](https://github.com/mfwarren/humanitys-homework-subsurface-radar/branches/all) · [Pull requests](https://github.com/mfwarren/humanitys-homework-subsurface-radar/pulls)
 
+## A worked experiment
+
+[Can satellite radar pick out a known underground route?](research/sar-replay.md) The procedure reproduced earlier scores and missed its held-out location criterion. [Run the tests and explore the 3D comparisons](solutions/sar-replay/) or inspect the [derived measurements](data/sar-replay/).
+
 ## Project origins
 
 [Matt Warren](https://www.mattwarren.co/matt-warren-bio/) started [Humanity’s Homework](https://www.mattwarren.co/humanitys-homework/) on December 22, 2026. This is the official HH-05 repository for **Map the world beneath our feet**. The [first commit](https://github.com/mfwarren/humanitys-homework-subsurface-radar/commit/ba3d456203595e5d883a285ac86c3b723677e486) preserves the original version of the project.
