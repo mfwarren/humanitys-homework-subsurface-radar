@@ -1,3 +1,7 @@
 # Research
 
-Read the [starting point](starting-point.md). Add one folder per question using the [contribution template](../templates/contribution.md). Preserve original sources, dates, contrary findings and what still needs checking. Cite rather than copy restricted publications.
+Collect discoveries, source material, disagreements and failed attempts that help someone pursue [the full question](../PROBLEM.md). Follow your own line of inquiry. Credit the work that made it possible.
+
+## Earlier work
+
+[The cave didn’t move](radar-pilot.md) · Optional background.
